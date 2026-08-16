@@ -8,7 +8,7 @@ The full map the cartographer left behind is in `worked-map/`: a catalog, seven 
 
 Open `worked-map/catalog.md`. The row says: Receipt, also answers to RC, **is not a sale**, card at `cards/receipt.md`. One hop.
 
-Open that one card. It says what the thing is (the record that settles invoices), where it lives (Payments section, line 1703 onward), what it hits if you touch it (the pending balance, the cash picture) and the wrong neighbour (the invoice document, which settlement never edits). Stop. Two files read, and the reader knows enough to work.
+Open that one card. It says what the thing is (the record that settles invoices), where it lives (Payments section, block at line 1707 onward), what it hits if you touch it (the pending balance, the cash picture) and the wrong neighbour (the invoice document, which settlement never edits). Stop. Two files read, and the reader knows enough to work.
 
 ## Walk two: a change, "I need to fix an issued invoice"
 

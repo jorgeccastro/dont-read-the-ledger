@@ -33,10 +33,15 @@ What it enforces, and why each one is here:
   EFFECTS    the change index exists, its links resolve, and it walks
              backwards (names outside-in consumers).
   LINKS      every relative link in the map lands on a file.
-  LANGUAGE   no card carries audit or prescription words (a closed list:
-             should, recommend, finding, audit, defect, bug, todo/fixme,
-             "must be fixed"). The contract has no field for a defect;
-             this catches the defect that hides inside a legitimate one.
+  LANGUAGE   no card, catalog or change index carries audit-register
+             words or the few prescriptive forms a closed list can hold
+             (should, recommend, finding, audit, defect, bug, todo,
+             fixme, ought to, always, avoid, anomal-, "must be fixed").
+             The list is deliberately narrow: in English, imperative
+             prescription shares its words with honest description
+             (never, must, wrong), so widening the list would block the
+             map's own good prose. What the list cannot catch, reading
+             catches; the gate only promises the register it names.
 """
 
 import pathlib
@@ -55,7 +60,8 @@ STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b.*?(as of|,)\s", 
 LANGUAGE = re.compile(
     r"\bshould\b|\brecommend\w*\b|\bfindings?\b|\baudit\w*\b|\bdefects?\b"
     r"|\bbugs?\b|\btodo\b|\bfixme\b|\bmust be (fixed|corrected|cleaned)\b"
-    r"|\bneeds? (fixing|to be fixed|cleanup)\b", re.I)
+    r"|\bneeds? (fixing|to be fixed|cleanup)\b"
+    r"|\bought to\b|\balways\b|\bavoid\b|\banomal\w*\b", re.I)
 
 
 class Report:
@@ -144,6 +150,9 @@ def main_check(map_dir, source):
         rep.fail("catalog", "catalog.md at the map root", "missing")
         return rep
     cat_text = catalog.read_text(encoding="utf-8")
+    for m_lang in LANGUAGE.finditer(cat_text):
+        rep.fail("language", "catalog.md: no audit-register words",
+                 f"{m_lang.group(0)!r} at offset {m_lang.start()}")
     linked = {str((catalog.parent / l).resolve()) for l in md_links(cat_text)}
 
     cards = sorted((base / "cards").glob("*.md")) if (base / "cards").exists() else []
@@ -164,8 +173,13 @@ def main_check(map_dir, source):
     effects = base / "effects.md"
     if not effects.exists():
         rep.fail("effects", "effects.md at the map root", "missing")
-    elif not re.search(r"backwards|outside", effects.read_text(encoding="utf-8"), re.I):
-        rep.fail("effects", "a backwards walk naming outside-in consumers", "not found")
+    else:
+        eff_text = effects.read_text(encoding="utf-8")
+        if not re.search(r"backwards|outside", eff_text, re.I):
+            rep.fail("effects", "a backwards walk naming outside-in consumers", "not found")
+        for m_lang in LANGUAGE.finditer(eff_text):
+            rep.fail("language", "effects.md: no audit-register words",
+                     f"{m_lang.group(0)!r} at offset {m_lang.start()}")
 
     check_links(base, rep)
     return rep

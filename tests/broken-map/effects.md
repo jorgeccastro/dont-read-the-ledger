@@ -4,4 +4,4 @@
 |---|---|
 | the phantom | nothing |
 
-This index only ever looks inward, and that is its deliberate defect for the self-test: no consumer reaching in from elsewhere is named anywhere in it.
+This index only ever looks inward, and that is what the self-test wants from it: no consumer reaching in from elsewhere is named anywhere in it.

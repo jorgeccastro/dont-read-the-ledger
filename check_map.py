@@ -33,6 +33,10 @@ What it enforces, and why each one is here:
   EFFECTS    the change index exists, its links resolve, and it walks
              backwards (names outside-in consumers).
   LINKS      every relative link in the map lands on a file.
+  LANGUAGE   no card carries audit or prescription words (a closed list:
+             should, recommend, finding, audit, defect, bug, todo/fixme,
+             "must be fixed"). The contract has no field for a defect;
+             this catches the defect that hides inside a legitimate one.
 """
 
 import pathlib
@@ -46,6 +50,12 @@ ANCHOR = re.compile(r"lines? (\d+)")
 FWD = re.compile(r"line (\d+)[^`\n]{0,8}`([^`\n]{4,})`")
 BWD = re.compile(r"`([^`\n]{4,})`[^`\n]{0,8}line (\d+)")
 STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b.*?(as of|,)\s", re.I)
+# Closed list. Words the shipped map legitimately needs (wrong neighbour,
+# a descriptive must, a quoted "fix") are deliberately not on it.
+LANGUAGE = re.compile(
+    r"\bshould\b|\brecommend\w*\b|\bfindings?\b|\baudit\w*\b|\bdefects?\b"
+    r"|\bbugs?\b|\btodo\b|\bfixme\b|\bmust be (fixed|corrected|cleaned)\b"
+    r"|\bneeds? (fixing|to be fixed|cleanup)\b", re.I)
 
 
 class Report:
@@ -83,6 +93,9 @@ def check_card(path, text, src_lines, rep, cap, sections):
     elif m.group(1).lower() == "ghost":
         if not re.search(r"grep|search|counted|returns", text, re.I):
             rep.fail("ghost", f"{name}: a named, re-runnable search proving the absence", "no search named")
+    for m_lang in LANGUAGE.finditer(text):
+        rep.fail("language", f"{name}: no audit or prescription words",
+                 f"{m_lang.group(0)!r} at offset {m_lang.start()}")
     if "**Hits:**" not in text or "**Does not hit:**" not in text:
         rep.fail("waterfall", f"{name}: both Hits and Does not hit", "one or both missing")
     else:
@@ -172,19 +185,34 @@ def self_test():
     else:
         print("ok  positive control      shipped map passes")
     src_lines = read_source(here / "examples-source" / "redacted-2026-07.xml")
-    for fixture, expected_check in [("bad-anchor.md", "anchors"),
-                                    ("no-wrong-neighbour.md", "waterfall"),
-                                    ("photocopy.md", "cap"),
-                                    ("ghost-no-search.md", "ghost")]:
+    for fixture, expected_check, sections in [
+            ("bad-anchor.md", "anchors", None),
+            ("no-wrong-neighbour.md", "waterfall", None),
+            ("photocopy.md", "cap", None),
+            ("ghost-no-search.md", "ghost", None),
+            ("prescriptive.md", "language", None),
+            ("no-status.md", "status", None),
+            ("wrong-sections.md", "sections", NOUN_SECTIONS)]:
         p = here / "tests" / "negative-cards" / fixture
         r = Report()
-        check_card(p, p.read_text(encoding="utf-8"), src_lines, r, NOUN_CAP, None)
+        check_card(p, p.read_text(encoding="utf-8"), src_lines, r, NOUN_CAP, sections)
         hit = [c for c, _, _ in r.fails]
-        if expected_check in hit:
-            print(f"ok  {fixture:22} blocked on [{expected_check}]")
+        if hit == [expected_check] * len(hit) and hit:
+            print(f"ok  {fixture:22} blocked on [{expected_check}] and nothing else")
         else:
-            print(f"FAIL {fixture:21} expected [{expected_check}], got {hit or 'PASS'}")
+            print(f"FAIL {fixture:21} expected only [{expected_check}], got {hit or 'PASS'}")
             ok = False
+    # Map-level checks, armed on a deliberately broken mini-map: an orphan
+    # card, a catalog link to a missing file, a change index with no
+    # backwards walk. Exactly those three checks must fire, and no others.
+    r = main_check(here / "tests" / "broken-map",
+                   here / "examples-source" / "redacted-2026-07.xml")
+    hit = sorted({c for c, _, _ in r.fails})
+    if hit == ["catalog", "effects", "links"]:
+        print("ok  broken-map             blocked on [catalog] [effects] [links], nothing else")
+    else:
+        print(f"FAIL broken-map            expected [catalog, effects, links], got {hit or 'PASS'}")
+        ok = False
     return 0 if ok else 1
 
 

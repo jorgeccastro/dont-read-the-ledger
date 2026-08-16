@@ -49,7 +49,8 @@ worked-map/                    the map the cartographer left behind on its own t
 examples-source/
   redacted-2026-07.xml         a real July 2026 export, pseudonymized; the map cites it
 check_map.py                   the gate. Runs in a terminal, stays out of the project
-tests/negative-cards/          four broken cards, each blocked on its own named check
+tests/negative-cards/          seven broken cards, each blocked on its own named check
+tests/broken-map/              a mini-map that arms the map-level checks
 receipts/                      the cold walks, protocol committed before they ran
 ```
 
@@ -62,7 +63,7 @@ python3 check_map.py worked-map examples-source/redacted-2026-07.xml
 python3 check_map.py --self-test
 ```
 
-The gate checks that the catalog reaches every card and no card is an orphan, that every card carries the contract sections and a parseable universe, that a ghost names the search that proved its absence, that every excerpt quoted beside a line number appears verbatim at that line of the source, that Hits and Does not hit are filled, and that no card outgrows its cap. The self-test runs four deliberately broken cards through it and asserts each is blocked on its own named check, with the shipped map as the positive control. A gate that has only ever said PASS is untested.
+The gate checks that the catalog reaches every card and no card is an orphan, that every card carries the contract sections and a parseable universe, that a ghost names the search that proved its absence, that every excerpt quoted beside a line number appears verbatim at that line of the source, that Hits and Does not hit are filled, that no card outgrows its cap, and that no card carries audit or prescription words from a closed list. The self-test arms all nine named checks: seven deliberately broken cards and one broken mini-map, each asserted to be blocked on its own check and on nothing else, with the shipped map as the positive control. A gate that has only ever said PASS is untested.
 
 `worked-map/` and `examples-source/` are output and input of a run, not method: they stay out of the project load and are handed to a session only when you want to walk the example.
 

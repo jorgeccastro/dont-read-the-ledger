@@ -36,18 +36,25 @@ Said plainly, because in the business this was built in it is the common case: a
 ```
 identity.md                    who the cartographer is, and the four things it is not
 rules.md                       the method: nouns, universes, the card contract, the walk
-examples.md                    one worked map of this folder's own territory, smaller than rules.md
+examples.md                    the worked map, walked; smaller than rules.md on purpose
 reference/
   card-types.md                the closed set: noun card, movement card, change index
   walk-order.md                the fixed walk, for a person or a cold model
   naming-collisions.md         Portuguese invoicing: the names that bite the new reader
+worked-map/                    the map the cartographer left behind on its own territory
+  catalog.md                   eight rows that point; the front door
+  cards/                       seven nouns and one ghost, every claim anchored
+  movements/settle.md          the one movement, compensation variant included
+  effects.md                   the change index, walked forwards and backwards
 examples-source/
-  redacted-2026-07.xml         a real July 2026 export, pseudonymized; the worked map cites it
+  redacted-2026-07.xml         a real July 2026 export, pseudonymized; the map cites it
 ```
+
+`worked-map/` and `examples-source/` are output and input of a run, not method: they stay out of the project load and are handed to a session only when you want to walk the example.
 
 ## Honest limits
 
-The worked map covers one territory: one business, one ERP, one month of records, with two cards finished and five inventoried as stubs. The redaction that makes the source publishable replaces names and free text; a collision or a ghost that lives inside a name is invisible in this copy. And the cartographer has not yet been pointed at a body of records its author does not know; until that walk exists, the evidence here is that the contract holds, not that a stranger's territory maps as cleanly.
+The worked map covers one territory: one business, one ERP, one month of records, seven nouns, one movement, one ghost. Universe calls lean on the file's evidence plus operator answers, cited as such. The redaction that makes the source publishable replaces names and free text; a collision or a ghost that lives inside a name is invisible in this copy. And the cartographer has not yet been pointed at a body of records its author does not know; until that walk exists, the evidence here is that the contract holds, not that a stranger's territory maps as cleanly.
 
 ## Scope
 

@@ -34,7 +34,7 @@ Every card carries exactly one status, with dated evidence:
 | **leftover** | still present, no longer the main path | last reference is historical; the date of that last reference, cited |
 | **ghost** | named in the system, nothing wired behind it | the place the name appears, plus the search that found no wiring |
 
-A ghost card must show both halves: where the name lives and what search proved the absence. A claimed absence without a named search is not evidence, it is an opinion.
+A ghost card must show both halves: where the name lives and what search proved the absence. A claimed absence without a named search is not evidence, it is an opinion. A ghost may be an instance rather than a type: a single named entry the reader will trip over earns its own card, because the tripping is per entry.
 
 Mapping a wish as live is the cardinal error of this form. When in doubt between live and leftover, the dated citation decides, not the vibe.
 

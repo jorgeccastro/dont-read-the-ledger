@@ -191,13 +191,20 @@ def self_test():
             ("photocopy.md", "cap", None),
             ("ghost-no-search.md", "ghost", None),
             ("prescriptive.md", "language", None),
+            ("legit-language.md", None, None),
             ("no-status.md", "status", None),
             ("wrong-sections.md", "sections", NOUN_SECTIONS)]:
         p = here / "tests" / "negative-cards" / fixture
         r = Report()
         check_card(p, p.read_text(encoding="utf-8"), src_lines, r, NOUN_CAP, sections)
         hit = [c for c, _, _ in r.fails]
-        if hit == [expected_check] * len(hit) and hit:
+        if expected_check is None:  # negative control: must pass untouched
+            if not hit:
+                print(f"ok  {fixture:22} passes (negative control for the gate)")
+            else:
+                print(f"FAIL {fixture:21} expected PASS, got {hit}")
+                ok = False
+        elif hit == [expected_check] * len(hit) and hit:
             print(f"ok  {fixture:22} blocked on [{expected_check}] and nothing else")
         else:
             print(f"FAIL {fixture:21} expected only [{expected_check}], got {hit or 'PASS'}")

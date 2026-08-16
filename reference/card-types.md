@@ -1,6 +1,6 @@
 # Card types, a closed set
 
-Three kinds of file make a map. There is no fourth. A piece of information that fits none of these does not belong in the map; it belongs in the source, or nowhere.
+Three kinds of file make a map. There is no fourth. A piece of information that fits none of these does not belong in the map; it belongs in the source, in the territory's collisions file under `reference/`, or nowhere.
 
 ## 1. Noun card
 

@@ -3,7 +3,7 @@
 **Status:** live, as of 2026-07, per `examples-source/redacted-2026-07.xml` line 32 (master record) and line 558 (used by an invoice)
 
 ## What it is
-The fiscal entity the business sells to. A tax number with a name attached, not the human you email. Contacts change; the tax number does not. Operator-attributed: the same real-world trader can hold tax registrations in more than one country; each tax number is its own client record, and merging them by name corrupts the ledger.
+The fiscal entity the business sells to. A tax number with a name attached, not the human you email. Contacts change; the tax number does not.
 
 ## Why this shape
 Every document must name a fiscally identified party, so the client exists once as a master record and every invoice and receipt points at it by internal id. The identity key is the tax number: line 32 (`<CustomerTaxID>528263056</CustomerTaxID>`).

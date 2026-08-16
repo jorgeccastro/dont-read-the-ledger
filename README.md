@@ -1,0 +1,56 @@
+# dont-read-the-ledger
+
+A folder-based cartographer for the record objects behind small-business invoicing. Point it at a real body of records and it leaves behind a map a cold reader can wander: a catalog that points, one card per noun, a change index. The name is the one rule: nobody should have to read the ledger to touch the ledger.
+
+Every month these records outlive the person who understands them. A bookkeeper inherits a client. A VA issues their first batch. An AI agent gets pointed at the export with no memory of last week. This folder exists so that each of them can ask one question, open one card, and stop.
+
+## Using it
+
+Add exactly these to the Claude project, and nothing else:
+
+```
+identity.md
+rules.md
+examples.md
+reference/        all of it
+```
+
+Everything else stays outside. `examples-source/` is the worked example's citable record; it is handed to the session as an input when you want to walk the example, not loaded as method. Tools run in a terminal, not in the model's context.
+
+Then supply the records to map (`rules.md` §1): an invoicing export, system listings, and yourself for the questions records cannot answer. The session becomes the cartographer and writes the map: catalog, cards, change index, under the contract in `rules.md`.
+
+## What comes back
+
+A map with three universes (live, leftover, ghost, each with dated evidence), cards that cite the records line by line, a mandatory "Does not hit" naming the wrong neighbour for every change, and a fixed walk: catalog, then one card, then stop. If a card and the source disagree, the source wins and the card is wrong.
+
+## What it will not do
+
+It will not narrate how the month goes, list what is wrong, name the cause of a failure, or copy the records into prose. Those are a tour guide, an auditor, a diagnostician and a photocopy, and the card contract has no section where any of them could live.
+
+## The later reader may be a model
+
+Said plainly, because in the business this was built in it is the common case: an AI agent works these records weekly. The walk order in `reference/walk-order.md` is written to be followed by a cold model, including its token discipline. The map is what that agent loads instead of eating the whole export.
+
+## What is in here
+
+```
+identity.md                    who the cartographer is, and the four things it is not
+rules.md                       the method: nouns, universes, the card contract, the walk
+examples.md                    one worked map of this folder's own territory, smaller than rules.md
+reference/
+  card-types.md                the closed set: noun card, movement card, change index
+  walk-order.md                the fixed walk, for a person or a cold model
+  naming-collisions.md         Portuguese invoicing: the names that bite the new reader
+examples-source/
+  redacted-2026-07.xml         a real July 2026 export, pseudonymized; the worked map cites it
+```
+
+## Honest limits
+
+The worked map covers one territory: one business, one ERP, one month of records, with two cards finished and five inventoried as stubs. The redaction that makes the source publishable replaces names and free text; a collision or a ghost that lives inside a name is invisible in this copy. And the cartographer has not yet been pointed at a body of records its author does not know; until that walk exists, the evidence here is that the contract holds, not that a stranger's territory maps as cleanly.
+
+## Scope
+
+Invoicing record systems of small businesses, built and worked against TOConline exports (SAF-T (PT) 1.04_01). Other ERPs and other countries need their own collisions file in `reference/`, which is one file and no code.
+
+Built for Clief Notes Weekly Comp #11, with the ICM Architect skill (system map form) as the starting frame.

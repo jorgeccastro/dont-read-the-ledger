@@ -3,7 +3,7 @@
 **Status:** live, as of 2026-07, per `examples-source/redacted-2026-07.xml` lines 17 and 18
 
 ## What it is
-The period as an object: a boundary with contents, not a date filter. This file IS one closed month: `<StartDate>2026-07-01</StartDate>` (line 17) to `<EndDate>2026-07-31</EndDate>` (line 18), 19 invoices (line 532), a period total (line 534, `<TotalCredit>11965.65</TotalCredit>`), and 17 receipts.
+The period as an object: a boundary with contents, not a date filter. This file IS one closed month: `<StartDate>2026-07-01</StartDate>` (line 17) to `<EndDate>2026-07-31</EndDate>` (line 18), 19 invoices (line 532), a period total (line 534, `<TotalCredit>11965.65</TotalCredit>`), and 17 receipts (line 1704).
 
 ## Why this shape
 The tax authority receives invoicing monthly, so the month is the unit of account with the state. Once communicated, its contents are a matter of record; documents do not move in or out of it by editing. Corrections happen as new documents in new months.

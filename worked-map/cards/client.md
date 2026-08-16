@@ -3,7 +3,7 @@
 **Status:** live, as of 2026-07, per `examples-source/redacted-2026-07.xml` line 32 (master record) and line 558 (used by an invoice)
 
 ## What it is
-The fiscal entity the business sells to. A tax number with a name attached, not the human you email. Contacts change; the tax number does not.
+The fiscal entity the business sells to. A tax number with a name attached, not the human you email. Contacts change; the tax number does not. Operator-attributed: the same real-world trader can hold tax registrations in more than one country; each tax number is its own client record, and merging them by name corrupts the ledger.
 
 ## Why this shape
 Every document must name a fiscally identified party, so the client exists once as a master record and every invoice and receipt points at it by internal id. The identity key is the tax number: line 32 (`<CustomerTaxID>528263056</CustomerTaxID>`).
@@ -16,10 +16,10 @@ Named by: [invoice](invoice.md), [receipt](receipt.md). Billed through: [series]
 
 ## If you change this
 **Hits:** future documents minted for this client, and nothing else.
-**Does not hit:** documents already issued. The name and address on an issued invoice are frozen at issue time; correcting a client record does not rewrite history, and a reader who expects old invoices to show the new name is chasing the wrong neighbour. Operator-attributed note: the same real-world trader can hold tax registrations in more than one country; each tax number is its own client record, and merging them by name corrupts the ledger.
+**Does not hit:** documents already issued. The name and address on an issued invoice are frozen at issue time; correcting a client record does not rewrite history, and a reader who expects old invoices to show the new name is chasing the wrong neighbour.
 
 ## Surfaces
 Written by the operator at onboarding and on corrections; read by every document mint, by the accountant, and by an AI agent that must match "the client" to a record before touching anything.
 
 ## See
-`examples-source/redacted-2026-07.xml` lines 29 to 49, the first client block.
+`examples-source/redacted-2026-07.xml` lines 29 to 50, the first client block.

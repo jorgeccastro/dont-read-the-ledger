@@ -16,10 +16,10 @@ Sold by: [invoice](invoice.md) lines. Ghost entry: [OUTROS](ghost-outros.md). Pr
 
 ## If you change this
 **Hits:** future lines that select this product, and the tax treatment they inherit at selection time.
-**Does not hit:** lines already issued, which froze their description, price and tax at mint. The wrong neighbour is the client's own code for the same thing: an external label that looks like a product code, arrives on client paperwork, and must be matched by meaning, never pasted in as if it were internal.
+**Does not hit:** lines already issued, which froze their description, price and tax at mint. The wrong neighbour is the client's own code for the same thing: an external label that looks like a product code, arrives on client paperwork, and is matched by meaning rather than pasted in; a pasted external code quietly becomes a new internal product the business never chose.
 
 ## Surfaces
 Written by the operator when the catalog grows; read at every line mint, by the export, and by an AI agent that must match or create a product before it can write a line.
 
 ## See
-`examples-source/redacted-2026-07.xml` lines 437 to 442 for one complete product block.
+`examples-source/redacted-2026-07.xml` lines 311 to 316 for one complete product block.

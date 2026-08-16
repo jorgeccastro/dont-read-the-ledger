@@ -68,10 +68,10 @@ The gate checks that the catalog reaches every card and no card is an orphan, th
 
 ## Honest limits
 
-The worked map covers one territory: one business, one ERP, one month of records, seven nouns, one movement, one ghost. Universe calls lean on the file's evidence plus operator answers, cited as such. The redaction that makes the source publishable replaces names and free text; a collision or a ghost that lives inside a name is invisible in this copy. And the cartographer has not yet been pointed at a body of records its author does not know; until that walk exists, the evidence here is that the contract holds, not that a stranger's territory maps as cleanly.
+The worked map covers one territory: one business, one ERP, one month of records, seven nouns, one movement, one ghost. Universe calls lean on the file's evidence plus operator answers, cited as such. The redaction that makes the source publishable replaces names, tax numbers, product and document identifiers, and free text; a collision or a ghost that lives inside one of those is invisible in this copy. July's export also carries empty `MovementOfGoods` and `WorkingDocuments` sections (lines 1694 to 1702); those nouns exist in the schema and are unmapped here, because nothing in the business has ever filled them. And the cartographer has not yet been pointed at a body of records its author does not know; until that walk exists, the evidence here is that the contract holds, not that a stranger's territory maps as cleanly.
 
 ## Scope
 
 Invoicing record systems of small businesses, built and worked against TOConline exports (SAF-T (PT) 1.04_01). Other ERPs and other countries need their own collisions file in `reference/`, which is one file and no code.
 
-Built for Clief Notes Weekly Comp #11, with the ICM Architect skill (system map form) as the starting frame.
+Built for the Clief Notes Weekly Comp #11.

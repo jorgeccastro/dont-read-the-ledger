@@ -6,7 +6,7 @@
 A catch-all product entry ("others") that exists in the master files and sells nothing in this period. A name with no wiring behind it.
 
 ## Why this shape
-It should not have this shape, and that is the finding of the walk, stated without judgement: an invoicing export normally carries only referenced products, so an unreferenced entry is exactly the kind of thing a new reader will trip over and waste an hour on.
+An invoicing export normally carries only referenced products, so an unreferenced master entry is the shape a new reader trips over and loses an hour to. That is what earns it a card: the entry is real, the wiring is not, and the map says which is which.
 
 ## Where it lives
 Lines 437 to 442, and nowhere else in the file.

@@ -9,7 +9,7 @@
 ## Steps, cited
 
 1. A receipt block opens in the Payments section (line 1708 for RC 26/39).
-2. Inside it, one `SourceDocumentID` block per settled document: lines 1730 to 1733 name `FT 26/39` with the settled amount.
+2. Inside it, one `SourceDocumentID` block per settled document: lines 1730 to 1735 name `FT 26/39` and carry the settled amount at line 1735 (`<CreditAmount>429.00</CreditAmount>`).
 3. The receipt's own totals sum its settlement lines; the section's control totals sum all receipts (lines 1705 and 1706).
 
 ## The variant a new reader will not expect: compensation

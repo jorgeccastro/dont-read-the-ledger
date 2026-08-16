@@ -1,10 +1,10 @@
 # Cold walks, two sessions, 2026-08-16
 
-Protocol and pass criteria were committed before either walk ran: `2026-08-16-cold-walk-protocol.md`, commit 8dc794e. Two independent sessions, no memory of the repository, no coaching. Each received the repo path and the three questions; the README had to do the rest.
+Protocol and pass criteria were committed before either walk ran: `2026-08-16-cold-walk-protocol.md`, commit 28d340d. (Commit ids in this file were refreshed after the shipped source was re-redacted across the history; order and content of the commits are unchanged.) Two independent sessions, no memory of the repository, no coaching. Each received the repo path and the three questions; the README had to do the rest. That makes this a walk of the repository door, not of the Claude-project load the README §Using it describes; the load contract itself was exercised by inspection, not by these walks.
 
 ## Verdict, against the pre-registered criteria
 
-**Both walks PASS, and they converged without seeing each other.**
+Both walks PASS, and they converged without seeing each other.
 
 - **Answers:** factually correct on all three questions, in both sessions. Receipt as settlement and not a sale, with the compensation variant volunteered. Invoice correction as annul-or-reverse with the no-edit-verb surprise stated up front, originals untouched, outside-in consumers flagged before calling a change safe. OUTROS as ghost, with both halves of the evidence quoted, and one session correctly relayed the card's refusal to guess about the operator's screens.
 - **Stop discipline:** each session opened exactly 9 files: README, walk-order, catalog, the four cards the questions require (receipt, invoice, ghost-outros, credit-note), effects, settle. The four noun cards the questions do not need (client, series-and-atcud, internal-product, closed-month) were opened by neither session. Neither opened rules.md, identity.md, examples.md, the source XML, or tests/.

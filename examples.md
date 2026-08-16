@@ -2,13 +2,13 @@
 
 The territory: the invoicing records of the Portuguese micro-business this cartographer was built in. One person, one ERP (TOConline), monthly filings. The supplied records: a real July 2026 production export, pseudonymized and shipped as `examples-source/redacted-2026-07.xml`. Structure, numbers, dates and line positions are untouched, so every anchor in the map can be checked against the file.
 
-The full map the cartographer left behind is in `worked-map/`: a catalog, seven noun cards, one ghost card, one movement, one change index. This file does not repeat it. It walks it, the way a cold reader would, and shows what each step of the walk feels like when it works.
+The full map the cartographer left behind is in `worked-map/`: a catalog, seven noun cards, one ghost card, one movement, one change index. This file does not repeat it. It walks it, the way a cold reader would, and shows what each step of the walk feels like when it works. Paths named below are repository paths, for when the map and source are handed to a session; they are not part of the project load.
 
 ## Walk one: "what is a receipt?"
 
 Open `worked-map/catalog.md`. The row says: Receipt, also answers to RC, **is not a sale**, card at `cards/receipt.md`. One hop.
 
-Open that one card. It says what the thing is (the record that settles invoices), where it lives (Payments section, line 1708 onward), what it hits if you touch it (the pending balance, the cash picture) and the wrong neighbour (the invoice document, which settlement never edits). Stop. Two files read, and the reader knows enough to work.
+Open that one card. It says what the thing is (the record that settles invoices), where it lives (Payments section, line 1703 onward), what it hits if you touch it (the pending balance, the cash picture) and the wrong neighbour (the invoice document, which settlement never edits). Stop. Two files read, and the reader knows enough to work.
 
 ## Walk two: a change, "I need to fix an issued invoice"
 
@@ -27,5 +27,5 @@ July's receipts settle invoices from earlier months (line 1731 settles FT 26/39;
 ## Honest notes on this example
 
 - The map covers one month of one business. Universes were assigned on this file's evidence plus operator answers, both cited as such on the cards.
-- The redaction that makes the source publishable replaces names and free text; a collision or ghost living inside a name is invisible in this copy.
-- The catalog and cards were verified against the source mechanically (every cited line checked to contain its excerpt) before this file was written.
+- The redaction that makes the source publishable replaces names, tax numbers, product and document identifiers, and free text; a collision or ghost living inside one of those is invisible in this copy.
+- The catalog and cards are verified against the source mechanically by the gate in `check_map.py`: every excerpt quoted beside a line number is checked to appear at that line.

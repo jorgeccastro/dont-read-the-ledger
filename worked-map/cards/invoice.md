@@ -19,7 +19,7 @@ Minted by: [series](series-and-atcud.md). Names: [client](client.md). Carries li
 **Does not hit:** the document itself, ever. The wrong neighbour is the edit button a reader arrives expecting; the sooner the map says it does not exist, the fewer broken assumptions downstream.
 
 ## Surfaces
-Written by the ERP at mint and annulment; communicated to the tax authority (line 543, `<SourceBilling>P</SourceBilling>` marks the production billing source); read by the accountant, the export, and the agent that issues in batch.
+Written by the ERP at mint and annulment; read by the accountant, the export, the agent that issues in batch, and the tax authority through the monthly filing.
 
 ## See
 `examples-source/redacted-2026-07.xml` lines 536 to 549, the first invoice's head.

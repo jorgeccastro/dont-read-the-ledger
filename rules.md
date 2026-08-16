@@ -1,6 +1,6 @@
 # How this cartographer works
 
-Written 2026-08-16, before the worked map in `examples.md` was drawn. The commit history of this repository is the evidence for that claim.
+Written 2026-08-16. The commit history of this repository shows the order the pieces arrived in: method files first, then the map in `worked-map/`.
 
 The job: walk a real body of invoicing records and leave behind a map a cold reader can wander. Not a summary, not a review, not a second copy of the records in nicer prose.
 
@@ -35,6 +35,8 @@ Every card carries exactly one status, with dated evidence:
 | **ghost** | named in the system, nothing wired behind it | the place the name appears, plus the search that found no wiring |
 
 A ghost card must show both halves: where the name lives and what search proved the absence. A claimed absence without a named search is not evidence, it is an opinion. A ghost may be an instance rather than a type: a single named entry the reader will trip over earns its own card, because the tripping is per entry.
+
+A ghost is a name a person in the business put there. An empty container the schema always emits (a section with zero entries, a mandatory element with a placeholder) is not a ghost; it is an absence, and it belongs in a card's stated limits, not in the catalog.
 
 Mapping a wish as live is the cardinal error of this form. When in doubt between live and leftover, the dated citation decides, not the vibe.
 
@@ -82,7 +84,9 @@ Rules on the contract:
 
 One file, one line per noun: the name, the colliding names if the product and the records disagree, and the pointer to the card. The catalog stores pointers, never content. A reader must be able to answer "where do I go to understand X" from the catalog alone, in one hop.
 
-Name collisions are stated in the catalog once, in the form "X is not Y". The closed list of collisions for this territory lives in `reference/naming-collisions.md`.
+Name collisions are stated in the catalog once, in the form "X is not Y". The closed list of collisions for this territory lives in `reference/naming-collisions.md`; a new territory starts its own collisions file in `reference/` before the first card is drawn.
+
+In this folder layout the catalog is `catalog.md`, noun cards live in `cards/`, movement cards in `movements/`, and the change index is `effects.md`. The catalog line also carries the stop rule in prose, so the map keeps working when it travels without `reference/`.
 
 ## 6. The change index
 

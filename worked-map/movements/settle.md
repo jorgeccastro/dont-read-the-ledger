@@ -14,7 +14,7 @@
 
 ## The variant a new reader will not expect: compensation
 
-RC 26/40 (line 1753) settles nothing with money. It sets a credit of 27115.41 against an invoice (line 1780, naming FT 26/36 at line 1776) and a debit of the same amount against a credit note (line 1795, naming NC 26/2 at line 1791), netting to `<GrossTotal>0.00</GrossTotal>` at line 1806. Two documents cancelled; no cash moved. The section's control totals still count both legs, which is why lines 1705 and 1706 look impossible next to the month's revenue until this card is open.
+RC 26/40 (line 1753) settles nothing with money. It sets a credit of 27115.41 against an invoice (line 1780, naming `FT 26/36` at line 1776) and a debit of the same amount against a credit note (line 1795, naming `NC 26/2` at line 1791), netting to `<GrossTotal>0.00</GrossTotal>` at line 1806. Two documents cancelled; no cash moved. The section's control totals still count both legs, which is why lines 1705 and 1706 look impossible next to the month's revenue until this card is open.
 
 ## Consumes / produces
 

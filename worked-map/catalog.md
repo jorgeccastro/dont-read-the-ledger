@@ -6,7 +6,7 @@ One line per noun. This file points; the cards carry the content. Ask "what is X
 |---|---|---|---|
 | Client | customer record | the person you email; the same trader under another tax number | [cards/client.md](cards/client.md) |
 | Series and its ATCUD | série | two independent counters (the two tails are one number) | [cards/series-and-atcud.md](cards/series-and-atcud.md) |
-| Invoice | FT | Fatura-Recibo; something editable | [cards/invoice.md](cards/invoice.md) |
+| Invoice | FT, annulled (status A) | Fatura-Recibo; something editable; annulled is not deleted | [cards/invoice.md](cards/invoice.md) |
 | Receipt | RC | a sale | [cards/receipt.md](cards/receipt.md) |
 | Credit note | NC | a deletion | [cards/credit-note.md](cards/credit-note.md) |
 | Internal product | catalog entry | the client's own code for the thing | [cards/internal-product.md](cards/internal-product.md) |

@@ -12,7 +12,7 @@ The front door, copied from `worked-map/catalog.md`. Card paths carry the `worke
 |---|---|---|---|
 | Client | customer record | the person you email; the same trader under another tax number | [cards/client.md](worked-map/cards/client.md) |
 | Series and its ATCUD | série | two independent counters (the two tails are one number) | [cards/series-and-atcud.md](worked-map/cards/series-and-atcud.md) |
-| Invoice | FT | Fatura-Recibo; something editable | [cards/invoice.md](worked-map/cards/invoice.md) |
+| Invoice | FT, annulled (status A) | Fatura-Recibo; something editable; annulled is not deleted | [cards/invoice.md](worked-map/cards/invoice.md) |
 | Receipt | RC | a sale | [cards/receipt.md](worked-map/cards/receipt.md) |
 | Credit note | NC | a deletion | [cards/credit-note.md](worked-map/cards/credit-note.md) |
 | Internal product | catalog entry | the client's own code for the thing | [cards/internal-product.md](worked-map/cards/internal-product.md) |

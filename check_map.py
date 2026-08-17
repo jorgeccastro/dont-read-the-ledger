@@ -21,9 +21,13 @@ What it enforces, and why each one is here:
   STATUS     every card states live, leftover or ghost, with a date.
   GHOST      a ghost card names the search that proved the absence. A
              claimed absence without a re-runnable search is an opinion.
-  ANCHORS    every "line N" cited by a card is inside the source, and
-             every excerpt quoted next to a line number appears verbatim
-             at that line. This is the important one: a card that reads
+  ANCHORS    every "line N" cited by a card is inside the source, both
+             ends of every "lines A to B" included. Every excerpt quoted
+             on a card line that cites anchors must appear verbatim on
+             one of the cited lines, each excerpt checked individually,
+             so a true excerpt cannot shield a false one. An absence
+             claim ("no `X` in this file") is checked the other way
+             around. This is the important one: a card that reads
              convincingly about a line that does not say that is a
              photocopy of a wish. Here it fails mechanically.
   WATERFALL  every card fills Hits and Does not hit, non-empty. A map
@@ -51,9 +55,9 @@ import sys
 NOUN_SECTIONS = ["What it is", "Why this shape", "Where it lives", "Connected to",
                  "If you change this", "Surfaces", "See"]
 NOUN_CAP, MOVE_CAP = 40, 45
-ANCHOR = re.compile(r"lines? (\d+)")
-FWD = re.compile(r"line (\d+)[^`\n]{0,8}`([^`\n]{4,})`")
-BWD = re.compile(r"`([^`\n]{4,})`[^`\n]{0,8}line (\d+)")
+ANCHOR = re.compile(r"lines? (\d+)", re.I)
+RANGE = re.compile(r"lines (\d+) (?:to|and) (\d+)", re.I)
+EXCERPT = re.compile(r"`([^`\n]{4,})`")
 STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b.*?(as of|,)\s", re.I)
 # Closed list. Words the shipped map legitimately needs (wrong neighbour,
 # a descriptive must, a quoted "fix") are deliberately not on it.
@@ -110,27 +114,47 @@ def check_card(path, text, src_lines, rep, cap, sections):
             if not body:
                 rep.fail("waterfall", f"{name}: {label} carries a claim", "empty or too short")
     anchors = [int(a) for a in ANCHOR.findall(text)]
+    anchors += [int(m2.group(2)) for m2 in RANGE.finditer(text)]
     if not anchors:
         rep.fail("anchors", f"{name}: at least one line anchor into the source", "none")
     for n in anchors:
         if not (1 <= n <= len(src_lines)):
             rep.fail("anchors", f"{name}: line {n} within 1..{len(src_lines)}", f"line {n}")
-    # An excerpt claim binds a backticked span to a line number in the same
-    # breath, in either order: "line N ... `excerpt`" or "`excerpt` ... line N".
-    # A line number with candidates where none matches is a broken anchor.
-    # A line number with no adjacent excerpt is bounds-checked only.
-    claims = {}
-    for m2 in FWD.finditer(text):
-        claims.setdefault(int(m2.group(1)), []).append(m2.group(2))
-    for m2 in BWD.finditer(text):
-        claims.setdefault(int(m2.group(2)), []).append(m2.group(1))
-    for n, excerpts in claims.items():
-        excerpts = [e for e in excerpts if not e.startswith("grep") and not re.search(r"\.(xml|md)\b", e)]
-        if not excerpts or not (1 <= n <= len(src_lines)):
+    # An excerpt claim binds a backticked span to the anchors stated on the
+    # same card line, however much prose sits between: the excerpt must
+    # appear verbatim on one of the lines that card line cites ("line N",
+    # or any line of "lines A to B" / "A and B"). Every excerpt is checked
+    # individually, so a true excerpt cannot shield a false one. An excerpt
+    # on a card line with no anchor is not bound (its line numbers, if any,
+    # were bounds-checked above).
+    for card_line in text.splitlines():
+        spans = [(m2.start(), m2.end(), int(m2.group(1)), int(m2.group(2)))
+                 for m2 in RANGE.finditer(card_line)]
+        for m2 in ANCHOR.finditer(card_line):
+            if not any(s <= m2.start() < e for s, e, _, _ in spans):
+                spans.append((m2.start(), m2.end(), int(m2.group(1)), int(m2.group(1))))
+        if not spans:
             continue
-        if not any(e in src_lines[n - 1] for e in excerpts):
-            rep.fail("anchors", f"{name}: source line {n} to contain one of {excerpts!r}",
-                     f"line {n} is {src_lines[n - 1].strip()[:50]!r}")
+        cited = sorted({n for _, _, a, b in spans
+                        for n in range(min(a, b), max(a, b) + 1)
+                        if 1 <= n <= len(src_lines)})
+        for m2 in EXCERPT.finditer(card_line):
+            excerpt = m2.group(1)
+            if excerpt.startswith("grep") or re.search(r"\.(xml|md)\b", excerpt):
+                continue
+            if re.search(r"\bno\s+$", card_line[:m2.start()]):
+                # An absence claim ("no `X` in this file") is checked the
+                # other way around: the excerpt must not exist in the source.
+                if any(excerpt in line for line in src_lines):
+                    rep.fail("anchors", f"{name}: {excerpt!r} absent from the source as claimed",
+                             "it is present")
+                continue
+            if not cited:
+                continue  # out-of-bounds anchors already reported above
+            if not any(excerpt in src_lines[n - 1] for n in cited):
+                shown = ", ".join(str(n) for n in cited[:6])
+                rep.fail("anchors", f"{name}: a cited line ({shown}) to contain {excerpt!r}",
+                         "none of the cited lines contains it")
 
 
 def check_links(base, rep):
@@ -201,6 +225,10 @@ def self_test():
     src_lines = read_source(here / "examples-source" / "redacted-2026-07.xml")
     for fixture, expected_check, sections in [
             ("bad-anchor.md", "anchors", None),
+            ("far-anchor.md", "anchors", None),
+            ("range-overflow.md", "anchors", None),
+            ("shielded-excerpt.md", "anchors", None),
+            ("absent-claim.md", "anchors", None),
             ("no-wrong-neighbour.md", "waterfall", None),
             ("photocopy.md", "cap", None),
             ("ghost-no-search.md", "ghost", None),

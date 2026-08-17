@@ -1,6 +1,6 @@
 # Naming collisions in Portuguese invoicing records
 
-Chat is not always Chat. In this territory the collisions are old, legally loaded, and they bite the new reader first. Write them in the catalog once; the detail lives here.
+Fatura is not always Fatura. In this territory the collisions are old, legally loaded, and they bite the new reader first. Write them in the catalog once; the detail lives here.
 
 ## Document types that sound alike and are not
 

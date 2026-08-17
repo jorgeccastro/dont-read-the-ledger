@@ -21,7 +21,7 @@ Then supply the records to map (`rules.md` §1): an invoicing export, system lis
 
 ## What comes back
 
-A map with three universes (live, leftover, ghost, each with dated evidence), cards that cite the records line by line, a mandatory "Does not hit" naming the wrong neighbour for every change, and a fixed walk: catalog, then one card, then stop. If a card and the source disagree, the source wins and the card is wrong.
+A map with three universes (live, leftover, ghost, each with dated evidence), cards that cite the records line by line, a mandatory "Does not hit" naming the wrong neighbour for every change, and a fixed walk. The one rule: load the catalog, then one card. Never the whole cards folder. If a card and the source disagree, the source wins and the card is wrong.
 
 ## What it will not do
 
@@ -49,7 +49,8 @@ worked-map/                    the map the cartographer left behind on its own t
 examples-source/
   redacted-2026-07.xml         a real July 2026 export, pseudonymized; the map cites it
 check_map.py                   the gate. Runs in a terminal, stays out of the project
-tests/negative-cards/          seven broken cards, each blocked on its own named check
+tests/negative-cards/          seven broken cards, each blocked on its own named check,
+                               and one clean card the gate must let pass
 tests/broken-map/              a mini-map that arms the map-level checks
 receipts/                      the cold walks, protocol committed before they ran
 ```

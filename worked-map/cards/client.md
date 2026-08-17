@@ -6,7 +6,7 @@
 The fiscal entity the business sells to. A tax number with a name attached, not the human you email. Contacts change; the tax number does not.
 
 ## Why this shape
-Every document must name a fiscally identified party, so the client exists once as a master record and every invoice and receipt points at it by internal id. The identity key is the tax number: line 32 (`<CustomerTaxID>528263056</CustomerTaxID>`).
+Every document must name a fiscally identified party, so the client exists once as a master record and every invoice and receipt points at it by internal id. The identity key is the tax number: line 32 (`<CustomerTaxID>511324546</CustomerTaxID>`).
 
 ## Where it lives
 Master records at the top of the export, one block per client from line 29. Documents reference the internal id: line 558 (`<CustomerID>22</CustomerID>`) inside FT 26/46. July's file carries 14 client records, all referenced by at least one document (counted: every `CustomerID` value appears in both the master section and a document).

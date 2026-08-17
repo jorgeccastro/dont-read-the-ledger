@@ -75,4 +75,4 @@ July's receipts settle invoices from earlier months (line 1731 settles FT 26/39;
 
 - The map covers one month of one business. Universes were assigned on this file's evidence plus operator answers, both cited as such on the cards.
 - The redaction that makes the source publishable replaces names, tax numbers, product and document identifiers, and free text; a collision or ghost living inside one of those is invisible in this copy.
-- The catalog and cards are verified against the source mechanically by the gate in `check_map.py`: every excerpt quoted beside a line number is checked to appear at that line.
+- The catalog and cards are verified against the source mechanically by the gate in `check_map.py`: an excerpt quoted immediately beside a line number is checked to appear verbatim at that line. An excerpt stated apart from its number, and the far end of a cited range, are outside the gate's reach; those were verified by review.

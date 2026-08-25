@@ -18,9 +18,13 @@ What it enforces, and why each one is here:
              order. The contract has no section where a tour, an audit,
              a diagnosis or a photocopy could live; enforcing the shape
              is what keeps them out.
-  STATUS     every card states live, leftover or ghost, with a date.
-  GHOST      a ghost card names the search that proved the absence. A
-             claimed absence without a re-runnable search is an opinion.
+  STATUS     every card states live, leftover or ghost, and dates that
+             claim on the Status line itself. "checked recently" is not a
+             date and does not pass.
+  GHOST      a ghost card names the search that proved the absence, as a
+             command someone else can run. The check looks for the command,
+             not for the word "search": a card saying no search was made
+             would otherwise pass on the word alone.
   ANCHORS    every "line N" cited by a card is inside the source, both
              ends of every "lines A to B" included. Every excerpt quoted
              on a card line that cites anchors must appear verbatim on
@@ -35,7 +39,10 @@ What it enforces, and why each one is here:
   CAP        a card stays within 40 lines (a movement card 45). Past
              that it is a photocopy, not a door.
   EFFECTS    the change index exists, its links resolve, and it walks
-             backwards (names outside-in consumers).
+             backwards: a section for it, and inside that section one bullet
+             per outside-in consumer, each pointing at the card that records
+             it. A sentence denying the walk mentions the same words, so the
+             words alone are not enough.
   LINKS      every relative link in the map lands on a file.
   LANGUAGE   no card, catalog or change index carries audit-register
              words or the few prescriptive forms a closed list can hold
@@ -58,7 +65,13 @@ NOUN_CAP, MOVE_CAP = 40, 45
 ANCHOR = re.compile(r"lines? (\d+)", re.I)
 RANGE = re.compile(r"lines (\d+) (?:to|and) (\d+)", re.I)
 EXCERPT = re.compile(r"`([^`\n]{4,})`")
-STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b.*?(as of|,)\s", re.I)
+STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b", re.I)
+# The date is checked on the Status line itself, not anywhere in the card:
+# "as of" with no date is a vibe, and a date further down belongs to something else.
+STATUS_DATED = re.compile(r"\*\*Status:\*\*[^\n]*?\b\d{4}-\d{2}(?:-\d{2})?\b")
+# A ghost must name a search someone else can run, so the check looks for the
+# command, not for the word: a sentence saying no search was made contains "search".
+GHOST_SEARCH = re.compile(r"`[^`\n]*\b(?:grep|rg|xmllint|awk|sed|python3?|count\w*)\b[^`\n]*`", re.I)
 # Closed list. Words the shipped map legitimately needs (wrong neighbour,
 # a descriptive must, a quoted "fix") are deliberately not on it.
 LANGUAGE = re.compile(
@@ -88,6 +101,18 @@ def md_links(text):
     return [m.group(1) for m in re.finditer(r"\]\(([^)#][^)]*)\)", text) if not m.group(1).startswith("http")]
 
 
+def backwards_walk(text):
+    """The reverse-walk section of a change index, or None. Its heading names the
+    direction; what has to be inside it is one bullet per outside-in consumer,
+    each pointing at the card that records it."""
+    m = re.search(r"^#{2,} [^\n]*\b(backwards|outside)\b[^\n]*$", text, re.I | re.M)
+    if not m:
+        return None
+    rest = text[m.end():]
+    nxt = re.search(r"^#{2,} ", rest, re.M)
+    return rest[:nxt.start()] if nxt else rest
+
+
 def check_card(path, text, src_lines, rep, cap, sections):
     name = path.name
     lines = text.splitlines()
@@ -100,9 +125,13 @@ def check_card(path, text, src_lines, rep, cap, sections):
     m = STATUS.search(text)
     if not m:
         rep.fail("status", f"{name}: a Status line with live|leftover|ghost and a date", "not parseable")
-    elif m.group(1).lower() == "ghost":
-        if not re.search(r"grep|search|counted|returns", text, re.I):
-            rep.fail("ghost", f"{name}: a named, re-runnable search proving the absence", "no search named")
+    else:
+        if not STATUS_DATED.search(text):
+            rep.fail("status", f"{name}: the Status line to date its evidence (YYYY-MM or YYYY-MM-DD)",
+                     "a universe with no date on the Status line")
+        if m.group(1).lower() == "ghost" and not GHOST_SEARCH.search(text):
+            rep.fail("ghost", f"{name}: a named, re-runnable search proving the absence",
+                     "no command anyone could re-run")
     for m_lang in LANGUAGE.finditer(text):
         rep.fail("language", f"{name}: no audit or prescription words",
                  f"{m_lang.group(0)!r} at offset {m_lang.start()}")
@@ -199,8 +228,16 @@ def main_check(map_dir, source):
         rep.fail("effects", "effects.md at the map root", "missing")
     else:
         eff_text = effects.read_text(encoding="utf-8")
-        if not re.search(r"backwards|outside", eff_text, re.I):
-            rep.fail("effects", "a backwards walk naming outside-in consumers", "not found")
+        section = backwards_walk(eff_text)
+        if section is None:
+            rep.fail("effects", "a backwards walk section naming outside-in consumers",
+                     "no heading for it")
+        else:
+            bullets = re.findall(r"^\s*[-*] (.+)$", section, re.M)
+            named = [b for b in bullets if md_links(b)]
+            if not named:
+                rep.fail("effects", "each outside-in consumer named, on the card that records it",
+                         f"{len(bullets)} bullet(s), none pointing at a card")
         for m_lang in LANGUAGE.finditer(eff_text):
             rep.fail("language", "effects.md: no audit-register words",
                      f"{m_lang.group(0)!r} at offset {m_lang.start()}")
@@ -232,9 +269,11 @@ def self_test():
             ("no-wrong-neighbour.md", "waterfall", None),
             ("photocopy.md", "cap", None),
             ("ghost-no-search.md", "ghost", None),
+            ("ghost-search-denied.md", "ghost", None),
             ("prescriptive.md", "language", None),
             ("legit-language.md", None, None),
             ("no-status.md", "status", None),
+            ("undated-status.md", "status", None),
             ("wrong-sections.md", "sections", NOUN_SECTIONS)]:
         p = here / "tests" / "negative-cards" / fixture
         r = Report()
@@ -261,6 +300,18 @@ def self_test():
         print("ok  broken-map             blocked on [catalog] [effects] [links], nothing else")
     else:
         print(f"FAIL broken-map            expected [catalog, effects, links], got {hit or 'PASS'}")
+        ok = False
+    # A map that is in order everywhere except that its walk backwards is a
+    # heading with nothing under it. It carries the words the old check
+    # grepped for, so it is the fixture that proves the words are no longer
+    # enough. Exactly one check may fire.
+    r = main_check(here / "tests" / "denied-map",
+                   here / "examples-source" / "redacted-2026-07.xml")
+    hit = sorted({c for c, _, _ in r.fails})
+    if hit == ["effects"]:
+        print("ok  denied-map             blocked on [effects] and nothing else")
+    else:
+        print(f"FAIL denied-map            expected [effects], got {hit or 'PASS'}")
         ok = False
     return 0 if ok else 1
 

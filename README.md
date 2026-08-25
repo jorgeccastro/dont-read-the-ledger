@@ -49,9 +49,11 @@ worked-map/                    the map the cartographer left behind on its own t
 examples-source/
   redacted-2026-07.xml         a real July 2026 export, pseudonymized; the map cites it
 check_map.py                   the gate. Runs in a terminal, stays out of the project
-tests/negative-cards/          eleven broken cards, each blocked on its own named check,
+tests/negative-cards/          thirteen broken cards, each blocked on its own named check,
                                and one clean card the gate must let pass
 tests/broken-map/              a mini-map that arms the map-level checks
+tests/denied-map/              a map that denies its own reverse walk in the words the
+                               check once grepped for
 receipts/                      the cold walks, protocol committed before they ran
 ```
 
@@ -64,7 +66,7 @@ python3 check_map.py worked-map examples-source/redacted-2026-07.xml
 python3 check_map.py --self-test
 ```
 
-The gate checks that the catalog reaches every card and no card is an orphan, that every card carries the contract sections and a parseable universe, that a ghost names the search that proved its absence, that every excerpt quoted on a card line that cites line numbers appears verbatim on one of the cited lines (each excerpt checked on its own, so a true quote cannot shield a false one; an absence claim is checked the other way around), that both ends of every cited range are inside the file, that Hits and Does not hit are filled, that no card outgrows its cap, and that no card, catalog or change index carries audit-register words from a closed list (the list is narrow on purpose: imperative prescription in English shares its words with honest description, so what the list cannot catch, reading catches). The self-test arms all ten named checks: eleven deliberately broken cards and one broken mini-map, each asserted to be blocked on its own check and on nothing else, with the shipped map as the positive control. A gate that has only ever said PASS is untested.
+The gate checks that the catalog reaches every card and no card is an orphan, that every card carries the contract sections and a universe dated on the Status line, that a ghost names the search that proved its absence as a command anyone can re-run, that every excerpt quoted on a card line that cites line numbers appears verbatim on one of the cited lines (each excerpt checked on its own, so a true quote cannot shield a false one; an absence claim is checked the other way around), that both ends of every cited range are inside the file, that Hits and Does not hit are filled, that no card outgrows its cap, and that the change index walks backwards under its own heading and names each outside-in consumer on the card that records it, that no card, catalog or change index carries audit-register words from a closed list (the list is narrow on purpose: imperative prescription in English shares its words with honest description, so what the list cannot catch, reading catches). The self-test arms all ten named checks: thirteen deliberately broken cards and two broken mini-maps, each asserted to be blocked on its own check and on nothing else, with the shipped map as the positive control. Three of those fixtures exist because the checks they arm used to pass on a word: a status dated "recently", a ghost card stating that no search was run, and a change index whose walk backwards is a heading with nothing under it. Each of the three now fails, and each fails alone. A gate that has only ever said PASS is untested.
 
 `worked-map/` and `examples-source/` are output and input of a run, not method: they stay out of the project load and are handed to a session only when you want to walk the example.
 

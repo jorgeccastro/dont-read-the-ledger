@@ -3,7 +3,7 @@
 **Status:** live, as of 2026-07, per `examples-source/redacted-2026-07.xml` line 311 (master record) and line 561 (used by an invoice line)
 
 ## What it is
-The catalog entry an invoice line sells: a code, a description, a type. Every line on every document points at one. It is the business's own name for the thing, not the client's name for it.
+The catalog entry an invoice line sells: a code, a description, a type. Every invoice line points at one; a receipt line does not, it points at the document being settled. It is the business's own name for the thing, not the client's name for it.
 
 ## Why this shape
 Lines must be aggregable and taxable by kind, so free text alone is not allowed to carry a sale. The product record owns the description; the line at line 561 (`<ProductCode>Y0QCRGAUJU</ProductCode>`) points at the master block that starts the products section at line 311, and carries its tax treatment nearby (lines 572 and 573, `<TaxCode>NOR</TaxCode>`, `<TaxPercentage>23</TaxPercentage>`).

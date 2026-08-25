@@ -67,8 +67,17 @@ RANGE = re.compile(r"lines (\d+) (?:to|and) (\d+)", re.I)
 EXCERPT = re.compile(r"`([^`\n]{4,})`")
 STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b", re.I)
 # The date is checked on the Status line itself, not anywhere in the card:
-# "as of" with no date is a vibe, and a date further down belongs to something else.
-STATUS_DATED = re.compile(r"\*\*Status:\*\*[^\n]*?\b\d{4}-\d{2}(?:-\d{2})?\b")
+# "as of" with no date is a vibe, and a date further down belongs to something
+# else. Backticked spans are stripped first, because the source filename on
+# that same line carries a date of its own and would otherwise answer for the
+# card ("live, checked recently, per `redacted-2026-07.xml` line 536").
+STATUS_LINE = re.compile(r"^.*\*\*Status:\*\*.*$", re.M)
+DATE = re.compile(r"\b\d{4}-\d{2}(?:-\d{2})?\b")
+
+
+def status_is_dated(text):
+    line = STATUS_LINE.search(text)
+    return bool(line and DATE.search(re.sub(r"`[^`\n]*`", "", line.group(0))))
 # A ghost must name a search someone else can run, so the check looks for the
 # command, not for the word: a sentence saying no search was made contains "search".
 GHOST_SEARCH = re.compile(r"`[^`\n]*\b(?:grep|rg|xmllint|awk|sed|python3?|count\w*)\b[^`\n]*`", re.I)
@@ -126,7 +135,7 @@ def check_card(path, text, src_lines, rep, cap, sections):
     if not m:
         rep.fail("status", f"{name}: a Status line with live|leftover|ghost and a date", "not parseable")
     else:
-        if not STATUS_DATED.search(text):
+        if not status_is_dated(text):
             rep.fail("status", f"{name}: the Status line to date its evidence (YYYY-MM or YYYY-MM-DD)",
                      "a universe with no date on the Status line")
         if m.group(1).lower() == "ghost" and not GHOST_SEARCH.search(text):

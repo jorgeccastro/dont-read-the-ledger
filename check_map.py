@@ -18,13 +18,12 @@ What it enforces, and why each one is here:
              order. The contract has no section where a tour, an audit,
              a diagnosis or a photocopy could live; enforcing the shape
              is what keeps them out.
-  STATUS     every card states live, leftover or ghost, and dates that
-             claim on the Status line itself. "checked recently" is not a
-             date and does not pass.
-  GHOST      a ghost card names the search that proved the absence, as a
-             command someone else can run. The check looks for the command,
-             not for the word "search": a card saying no search was made
-             would otherwise pass on the word alone.
+  STATUS     every card states live, leftover or ghost, and puts a date
+             immediately after "as of" on the Status line. "checked recently"
+             and an unrelated date do not pass.
+  GHOST      a ghost card carries a backticked search command with a
+             non-option term found verbatim in the source. This ties the
+             command to the territory; it does not run the command.
   ANCHORS    every "line N" cited by a card is inside the source, both
              ends of every "lines A to B" included. Every excerpt quoted
              on a card line that cites anchors must appear verbatim on
@@ -38,11 +37,9 @@ What it enforces, and why each one is here:
              that cannot say what a change touches is a glossary.
   CAP        a card stays within 40 lines (a movement card 45). Past
              that it is a photocopy, not a door.
-  EFFECTS    the change index exists, its links resolve, and it walks
-             backwards: a section for it, and inside that section one bullet
-             per outside-in consumer, each pointing at the card that records
-             it. A sentence denying the walk mentions the same words, so the
-             words alone are not enough.
+  EFFECTS    the change index exists, its links resolve, and it carries a
+             backwards section with at least one linked bullet. Whether that
+             bullet names a real outside-in consumer remains a reading check.
   LINKS      every relative link in the map lands on a file.
   LANGUAGE   no card, catalog or change index carries audit-register
              words or the few prescriptive forms a closed list can hold
@@ -57,6 +54,7 @@ What it enforces, and why each one is here:
 
 import pathlib
 import re
+import shlex
 import sys
 
 NOUN_SECTIONS = ["What it is", "Why this shape", "Where it lives", "Connected to",
@@ -66,21 +64,37 @@ ANCHOR = re.compile(r"lines? (\d+)", re.I)
 RANGE = re.compile(r"lines (\d+) (?:to|and) (\d+)", re.I)
 EXCERPT = re.compile(r"`([^`\n]{4,})`")
 STATUS = re.compile(r"\*\*Status:\*\*\s*(live|leftover|ghost)\b", re.I)
-# The date is checked on the Status line itself, not anywhere in the card:
-# "as of" with no date is a vibe, and a date further down belongs to something
-# else. Backticked spans are stripped first, because the source filename on
-# that same line carries a date of its own and would otherwise answer for the
-# card ("live, checked recently, per `redacted-2026-07.xml` line 536").
+# The date must follow "as of" on the Status line. Backticked spans are stripped
+# first, because the source filename on that line can carry an unrelated date.
 STATUS_LINE = re.compile(r"^.*\*\*Status:\*\*.*$", re.M)
-DATE = re.compile(r"\b\d{4}-\d{2}(?:-\d{2})?\b")
+STATUS_DATE = re.compile(r"\bas of\s+\d{4}-\d{2}(?:-\d{2})?\b", re.I)
 
 
 def status_is_dated(text):
     line = STATUS_LINE.search(text)
-    return bool(line and DATE.search(re.sub(r"`[^`\n]*`", "", line.group(0))))
-# A ghost must name a search someone else can run, so the check looks for the
-# command, not for the word: a sentence saying no search was made contains "search".
-GHOST_SEARCH = re.compile(r"`[^`\n]*\b(?:grep|rg|xmllint|awk|sed|python3?|count\w*)\b[^`\n]*`", re.I)
+    return bool(line and STATUS_DATE.search(re.sub(r"`[^`\n]*`", "", line.group(0))))
+
+
+SEARCH_TOOL = r"(?:grep|rg|xmllint|awk|sed|python3?|count\w*)"
+GHOST_SEARCH = re.compile(r"`[^`\n]*\b" + SEARCH_TOOL + r"\b[^`\n]*`", re.I)
+SEARCH_TOOL_NAME = re.compile(SEARCH_TOOL, re.I)
+
+
+def ghost_searches_source(text, src_lines):
+    source = "\n".join(src_lines)
+    for match in GHOST_SEARCH.finditer(text):
+        try:
+            words = shlex.split(match.group(0)[1:-1])
+        except ValueError:
+            continue
+        for index, word in enumerate(words):
+            if SEARCH_TOOL_NAME.fullmatch(pathlib.PurePath(word).name):
+                terms = words[index + 1:]
+                if any(term and not term.startswith("-") and term in source
+                       for term in terms):
+                    return True
+                break
+    return False
 # Closed list. Words the shipped map legitimately needs (wrong neighbour,
 # a descriptive must, a quoted "fix") are deliberately not on it.
 LANGUAGE = re.compile(
@@ -136,11 +150,11 @@ def check_card(path, text, src_lines, rep, cap, sections):
         rep.fail("status", f"{name}: a Status line with live|leftover|ghost and a date", "not parseable")
     else:
         if not status_is_dated(text):
-            rep.fail("status", f"{name}: the Status line to date its evidence (YYYY-MM or YYYY-MM-DD)",
-                     "a universe with no date on the Status line")
-        if m.group(1).lower() == "ghost" and not GHOST_SEARCH.search(text):
-            rep.fail("ghost", f"{name}: a named, re-runnable search proving the absence",
-                     "no command anyone could re-run")
+            rep.fail("status", f"{name}: 'as of YYYY-MM' or 'as of YYYY-MM-DD' on the Status line",
+                     "no date immediately after 'as of' on the Status line")
+        if m.group(1).lower() == "ghost" and not ghost_searches_source(text, src_lines):
+            rep.fail("ghost", f"{name}: a backticked search with a source term",
+                     "no search command contains a non-option term found in the source")
     for m_lang in LANGUAGE.finditer(text):
         rep.fail("language", f"{name}: no audit or prescription words",
                  f"{m_lang.group(0)!r} at offset {m_lang.start()}")
@@ -283,6 +297,8 @@ def self_test():
             ("legit-language.md", None, None),
             ("no-status.md", "status", None),
             ("undated-status.md", "status", None),
+            ("status-edit-date.md", "status", None),
+            ("ghost-grep-version.md", "ghost", None),
             ("wrong-sections.md", "sections", NOUN_SECTIONS)]:
         p = here / "tests" / "negative-cards" / fixture
         r = Report()

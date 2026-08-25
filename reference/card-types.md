@@ -1,6 +1,6 @@
 # Card types, a closed set
 
-Three kinds of file make a map. There is no fourth. A piece of information that fits none of these does not belong in the map; it belongs in the source, in the territory's collisions file under `reference/`, or nowhere.
+A map is the catalog plus three kinds of card. The catalog is the door and carries no content of its own; its contract lives in `rules.md` §5. The three kinds below are the closed set that carries content, and there is no fourth. A piece of information that fits none of these does not belong in the map; it belongs in the source, in the territory's collisions file under `reference/`, or nowhere.
 
 ## 1. Noun card
 

@@ -17,3 +17,5 @@ Two independent sessions, no memory of this repository, no coaching beyond the r
 ## What a fail would mean
 
 A wrong answer with a correct walk indicts the cards. A correct answer with a gluttonous walk indicts the catalog or the README. Both get recorded here as they land, per the receipts culture this folder inherits: anything that goes wrong stays written.
+
+*Added post-submission, 2026-08-26: what a clone can and cannot verify about the order this title claims is set out in `2026-08-16-cold-walks.md`, last section.*

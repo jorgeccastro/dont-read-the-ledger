@@ -54,7 +54,7 @@ tests/negative-cards/          fifteen broken cards, each blocked on its own nam
 tests/broken-map/              a mini-map that arms the map-level checks
 tests/denied-map/              a map that denies its own reverse walk in the words the
                                check once grepped for
-receipts/                      the cold walks, protocol committed before they ran
+receipts/                      the cold walks, and what the clone cannot check about them
 ```
 
 ## Checking it, without an API key
